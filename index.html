@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>Mercado Texcoco</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,
+body{
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    background:#000;
+}
+
+/* =================================
+   VIDEO
+================================= */
+
+.video-container{
+
+    position:relative;
+
+    width:100%;
+    height:100vh;
+
+    background:#000;
+
+}
+
+#videoPrincipal{
+
+    width:100%;
+    height:100%;
+
+    object-fit:cover;
+
+    display:block;
+
+}
+
+/* =================================
+   BOTÓN INVISIBLE IZQUIERDA
+================================= */
+
+.boton-documento{
+
+    position:absolute;
+
+    left:8px;
+
+    top:50%;
+
+    transform:translateY(-50%);
+
+    width:6px;
+
+    height:90px;
+
+    background:rgba(255,255,255,.10);
+
+    border-radius:20px;
+
+    cursor:pointer;
+
+    opacity:.08;
+
+    transition:.3s;
+
+    z-index:10;
+
+}
+
+.boton-documento:hover{
+
+    width:25px;
+
+    opacity:.5;
+
+    background:rgba(255,255,255,.35);
+
+}
+
+/* INPUT INVISIBLE */
+
+#documento{
+
+    display:none;
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="video-container">
+
+
+    <!-- ============================
+         VIDEO
+    ============================= -->
+
+    <video
+        id="videoPrincipal"
+        autoplay
+        playsinline
+        controls
+    >
+
+        <source
+            src="0812-1_vHFYlzJ1.mp4"
+            type="video/mp4"
+        >
+
+        Tu navegador no soporta video.
+
+    </video>
+
+
+    <!-- ============================
+         BOTÓN IZQUIERDO
+    ============================= -->
+
+    <label
+        class="boton-documento"
+        for="documento"
+        title="Abrir presentación"
+    ></label>
+
+
+    <!-- ============================
+         DOCUMENTO
+    ============================= -->
+
+    <input
+        type="file"
+        id="documento"
+        accept=".html,.htm"
+    >
+
+
+</div>
+
+
+<script>
+
+/* =================================
+   VIDEO
+================================= */
+
+const video =
+document.getElementById("videoPrincipal");
+
+
+/*
+Intentar reproducir
+automáticamente con audio.
+*/
+
+video.muted = false;
+
+video.play().catch(() => {
+
+    /*
+    Algunos navegadores bloquean
+    autoplay con sonido.
+
+    Al hacer clic se vuelve a intentar.
+    */
+
+    document.addEventListener(
+        "click",
+        function(){
+
+            video.muted = false;
+
+            video.play();
+
+        },
+        {once:true}
+    );
+
+});
+
+
+/* =================================
+   DOCUMENTO
+================================= */
+
+const documento =
+document.getElementById("documento");
+
+
+documento.addEventListener(
+    "change",
+    function(){
+
+        if(this.files.length === 0){
+
+            return;
+
+        }
+
+        const archivo =
+        this.files[0];
+
+
+        /*
+        Si seleccionan un HTML,
+        se abre automáticamente.
+        */
+
+        if(
+            archivo.name.endsWith(".html") ||
+            archivo.name.endsWith(".htm")
+        ){
+
+            const url =
+            URL.createObjectURL(archivo);
+
+            window.location.href = url;
+
+        }
+
+    }
+);
+
+</script>
+
+
+</body>
+
+</html>
